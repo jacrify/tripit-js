@@ -158,6 +158,7 @@ export const ACTIVITY_FIELD_ORDER = [
 	"is_client_traveler",
 	"display_name",
 	"Image",
+	"supplier_url",
 	"is_purchased",
 	"notes",
 	"StartDateTime",

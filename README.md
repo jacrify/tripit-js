@@ -95,6 +95,17 @@ await client.attachDocument({
 });
 ```
 
+Activities accept `website` for the clickable Website field and `notes` for plain-text descriptions. For example:
+
+```ts
+await client.updateActivity({
+  id: activityId,
+  website: "https://www.google.com/maps/dir/?api=1&origin=A&destination=B&travelmode=walking",
+});
+```
+
+The URL maps to TripIt's `supplier_url` field. Omitting `website` or `notes` on an activity update preserves its current value. A URL in `notes` alone is not rendered as a clickable link by TripIt's web interface.
+
 The same `get` / `create` / `update` / `delete` pattern covers trips, hotels, flights, transport, activities, and cars. `objectType` on document calls is optional. Types are exported from the package.
 
 ## CLI

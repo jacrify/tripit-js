@@ -308,6 +308,7 @@ export interface ActivityObject {
 	Image?: OneOrMany<TripImage>;
 	is_display_name_auto_generated?: string | boolean;
 	last_modified?: string;
+	supplier_url?: string;
 	is_purchased?: string;
 	notes?: string;
 	is_tripit_booking?: string;

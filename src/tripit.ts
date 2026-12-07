@@ -1176,6 +1176,9 @@ export class TripIt {
 		state?: string;
 		zip?: string;
 		country?: string;
+		/** Clickable Website link displayed by TripIt. */
+		website?: string;
+		notes?: string;
 	}): Promise<ActivityResponse> {
 		const tripKey = params.tripId.includes("-") ? "trip_uuid" : "trip_id";
 		return this.apiPost<ActivityResponse>(
@@ -1184,6 +1187,8 @@ export class TripIt {
 				ActivityObject: clean({
 					[tripKey]: params.tripId,
 					display_name: params.displayName,
+					supplier_url: params.website,
+					notes: params.notes,
 					StartDateTime: {
 						date: params.startDate,
 						time: normalizeTime(params.startTime),
@@ -1223,6 +1228,8 @@ export class TripIt {
 		state?: string;
 		zip?: string;
 		country?: string;
+		/** Clickable Website link; omitted values preserve the existing link. */
+		website?: string;
 		notes?: string;
 		Image?: OneOrMany<TripImage>;
 	}): Promise<ActivityResponse> {
@@ -1252,7 +1259,8 @@ export class TripIt {
 		const activityObject: Record<string, unknown> = {
 			uuid: existingActivity.uuid,
 			display_name: params.displayName ?? existingActivity.display_name,
-			notes: params.notes,
+			supplier_url: params.website ?? existingActivity.supplier_url,
+			notes: params.notes ?? existingActivity.notes,
 			StartDateTime: {
 				date: params.startDate ?? existingActivity.StartDateTime?.date,
 				time:
